@@ -48,9 +48,10 @@ jobs:
           if-no-files-found: error
 
       - name: Download existing RyukGram IPA
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '') || (github.event_name == 'push' && github.ref_name == 'update/ryukgram-2.0.0') }}
         env:
-          SOURCE_URL: ${{ inputs.ryukgram_ipa_url }}
+          SOURCE_URL: ${{ inputs.ryukgram_ipa_url || 'https://source.ryuksign.com/ipas/c5cc089f54b8d7edb56f.ipa' }}
+          EXPECTED_IG_MAJOR: ${{ github.event_name == 'push' && '458' || '' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -66,8 +67,22 @@ jobs:
             echo '::error::Downloaded file is not an IPA'; exit 1;
           }
 
+          python3 - <<'PY'
+          import os, plistlib, re, zipfile
+          with zipfile.ZipFile('dist/RyukGram-original.ipa') as ipa:
+              entries = [n for n in ipa.namelist() if re.fullmatch(r'Payload/[^/]+\.app/Info\.plist', n)]
+              if len(entries) != 1:
+                  raise SystemExit('Expected exactly one main app Info.plist')
+              info = plistlib.loads(ipa.read(entries[0]))
+          version = str(info.get('CFBundleShortVersionString', ''))
+          print('Instagram version:', version, '| Bundle ID:', info.get('CFBundleIdentifier'))
+          expected = os.environ.get('EXPECTED_IG_MAJOR', '')
+          if expected and version.split('.')[0] != expected:
+              raise SystemExit(f'Expected Instagram {expected}.x, got {version}')
+          PY
+
       - name: Install injection utility
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '') || (github.event_name == 'push' && github.ref_name == 'update/ryukgram-2.0.0') }}
         run: |
           set -euo pipefail
           case "$(uname -m)" in
@@ -81,7 +96,7 @@ jobs:
           chmod +x dist/ipapatch
 
       - name: Inject or update Comment Privacy
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '') || (github.event_name == 'push' && github.ref_name == 'update/ryukgram-2.0.0') }}
         run: |
           set -euo pipefail
           OUTPUT="$GITHUB_WORKSPACE/dist/RyukGram-CommentPrivacy.ipa"
@@ -109,7 +124,7 @@ jobs:
           echo 'Re-sign patched IPA in ESign/Feather before installation.'
 
       - name: Upload patched IPA
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '') || (github.event_name == 'push' && github.ref_name == 'update/ryukgram-2.0.0') }}
         uses: actions/upload-artifact@v4
         with:
           name: RyukGram-CommentPrivacy-unsigned-IPA
