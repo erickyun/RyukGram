@@ -1,129 +1,102 @@
 name: Build and inject Comment Privacy
 
+# Linux build: reuses the CommentPrivacy.dylib already compiled by an earlier
+# run, so no macOS runner is needed. Fails if the tweak source has changed.
 on:
   workflow_dispatch:
     inputs:
       ryukgram_ipa_url:
         description: 'Direct HTTPS URL to RyukGram IPA, with or without the older CommentPrivacy tweak'
-        required: false
-        default: ''
+        required: true
         type: string
-  push:
-    paths:
-      - 'CommentPrivacy/**'
-      - '.github/workflows/comment-privacy.yml'
 
 permissions:
   contents: read
+  actions: read
+
+env:
+  DYLIB_RUN_ID: '49307030093'
+  DYLIB_SOURCE_BLOB: 197ac7c38f2996aa5d144160e3cb8617c9cdc6a4
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Compile iOS arm64 dylib
-        shell: bash
+      - name: Get compiled CommentPrivacy.dylib
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          [ "$(git hash-object CommentPrivacy/CommentPrivacy.m)" = "$DYLIB_SOURCE_BLOB" ] || {
+            echo '::error::CommentPrivacy.m changed; compile a new dylib on macOS first'; exit 1; }
           mkdir -p dist
-          xcrun --sdk iphoneos clang \
-            -target arm64-apple-ios15.0 \
-            -isysroot "$SDK" \
-            -fobjc-arc -fmodules -Os -Wall -Wextra \
-            -dynamiclib -Wl,-install_name,@rpath/CommentPrivacy.dylib \
-            -framework UIKit -framework Foundation \
-            CommentPrivacy/CommentPrivacy.m -o dist/CommentPrivacy.dylib
-          codesign --force --sign - dist/CommentPrivacy.dylib
+          gh run download "$DYLIB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name CommentPrivacy-dylib --dir dist
           file dist/CommentPrivacy.dylib
-          xcrun otool -L dist/CommentPrivacy.dylib
 
-      - name: Upload CommentPrivacy.dylib
-        uses: actions/upload-artifact@v4
-        with:
-          name: CommentPrivacy-dylib
-          path: dist/CommentPrivacy.dylib
-          if-no-files-found: error
-
-      - name: Download existing RyukGram IPA
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
+      - name: Download RyukGram IPA
         env:
           SOURCE_URL: ${{ inputs.ryukgram_ipa_url }}
-        shell: bash
         run: |
           set -euo pipefail
-          case "$SOURCE_URL" in
-            https://*) ;;
-            *) echo '::error::A direct HTTPS download URL is required'; exit 1 ;;
-          esac
           curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
-            --output dist/RyukGram-original.ipa "$SOURCE_URL"
-          unzip -tq dist/RyukGram-original.ipa
-          unzip -Z1 dist/RyukGram-original.ipa > dist/ipa-entries.txt
-          grep -E '^Payload/[^/]+\.app/Info\.plist$' dist/ipa-entries.txt >/dev/null || {
-            echo '::error::Downloaded file is not an IPA'; exit 1;
-          }
-
-      - name: Install injection utility
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
-        run: |
-          set -euo pipefail
-          case "$(uname -m)" in
-            x86_64) PATCH_ARCH=amd64 ;;
-            arm64) PATCH_ARCH=arm64 ;;
-            *) echo '::error::Unsupported runner architecture'; exit 1 ;;
-          esac
-          curl --fail --location --retry 3 \
-            "https://github.com/asdfzxcvbn/ipapatch/releases/download/v2.1.3/ipapatch.macos-$PATCH_ARCH" \
-            -o dist/ipapatch
-          chmod +x dist/ipapatch
+            --no-progress-meter --output dist/original.ipa "$SOURCE_URL"
+          unzip -tq dist/original.ipa
+          sha256sum dist/original.ipa
 
       - name: Inject or update Comment Privacy
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
         run: |
           set -euo pipefail
-          OUTPUT="$GITHUB_WORKSPACE/dist/RyukGram-CommentPrivacy.ipa"
-          INPUT="$GITHUB_WORKSPACE/dist/RyukGram-original.ipa"
-          if grep -E '^Payload/[^/]+\.app/Frameworks/CommentPrivacy\.dylib$' dist/ipa-entries.txt >/dev/null; then
-            echo "Previous CommentPrivacy found. Replacing it."
+          OUT="$PWD/dist/RyukGram-CommentPrivacy.ipa"
+          unzip -Z1 dist/original.ipa > dist/before.txt
+          if grep -qE '^Payload/[^/]+\.app/Frameworks/CommentPrivacy\.dylib$' dist/before.txt; then
             STAGE="$(mktemp -d)"
-            unzip -q "$INPUT" -d "$STAGE"
-            APP="$(find "$STAGE/Payload" -mindepth 1 -maxdepth 1 -type d -name '*.app' -print -quit)"
-            test -n "$APP"
-            test -f "$APP/Frameworks/CommentPrivacy.dylib"
-            cp dist/CommentPrivacy.dylib "$APP/Frameworks/CommentPrivacy.dylib"
-            (cd "$STAGE" && zip -qry "$OUTPUT" .)
+            unzip -q dist/original.ipa -d "$STAGE"
+            cp dist/CommentPrivacy.dylib "$STAGE"/Payload/*.app/Frameworks/CommentPrivacy.dylib
+            (cd "$STAGE" && zip -qry "$OUT" .)
             rm -rf "$STAGE"
           else
-            echo "Injecting CommentPrivacy for the first time."
-            dist/ipapatch \
-              --input "$INPUT" \
-              --output "$OUTPUT" \
-              --dylib dist/CommentPrivacy.dylib \
-              --noconfirm
+            curl --fail --location --retry 3 --no-progress-meter -o dist/ipapatch \
+              https://github.com/asdfzxcvbn/ipapatch/releases/download/v2.1.3/ipapatch.linux-amd64
+            chmod +x dist/ipapatch
+            dist/ipapatch --input dist/original.ipa --output "$OUT" \
+              --dylib dist/CommentPrivacy.dylib --noconfirm
           fi
-          unzip -tq "$OUTPUT"
-          unzip -Z1 "$OUTPUT" | grep -F 'CommentPrivacy.dylib'
-          CHECK="$(mktemp -d)"
-          unzip -q "$OUTPUT" -d "$CHECK"
-          APP="$(find "$CHECK/Payload" -mindepth 1 -maxdepth 1 -type d -name '*.app' -print -quit)"
-          for k in CFBundleShortVersionString CFBundleIdentifier MinimumOSVersion; do
-            echo "$k: $(plutil -extract "$k" raw -o - "$APP/Info.plist")"
-          done
-          EXE="$(plutil -extract CFBundleExecutable raw -o - "$APP/Info.plist")"
-          otool -L "$APP/$EXE" | grep -iE '@rpath|@executable' || true
-          ls -la "$APP/Frameworks" "$APP/PlugIns" || true
-          otool -L "$APP/$EXE" | grep -F 'CommentPrivacy.dylib'
-          cmp dist/CommentPrivacy.dylib "$APP/Frameworks/CommentPrivacy.dylib"
-          rm -rf "$CHECK"
-          echo 'Re-sign patched IPA in ESign/Feather before installation.'
+          unzip -tq "$OUT"
 
-      - name: Upload patched IPA
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ryukgram_ipa_url != '' }}
-        uses: actions/upload-artifact@v4
+      - name: Verify patched IPA
+        run: |
+          set -euo pipefail
+          pip install --quiet lief
+          python3 - <<'PY'
+          import re, plistlib, zipfile, lief
+          a = zipfile.ZipFile('dist/original.ipa'); b = zipfile.ZipFile('dist/RyukGram-CommentPrivacy.ipa')
+          names = [n for n in b.namelist() if re.fullmatch(r'Payload/[^/]+\.app/Info\.plist', n)]
+          assert len(names) == 1, names
+          root = names[0][:-len('Info.plist')]
+          info = plistlib.loads(b.read(names[0]))
+          for k in ('CFBundleShortVersionString', 'CFBundleIdentifier', 'MinimumOSVersion'):
+              print(k, info.get(k))
+          files = lambda z: {n for n in z.namelist() if not n.endswith('/')}
+          print('missing:', sorted(files(a) - files(b))); print('added:', sorted(files(b) - files(a)))
+          assert not files(a) - files(b), 'files were lost'
+          assert b.read(root + 'Frameworks/CommentPrivacy.dylib') == open('dist/CommentPrivacy.dylib', 'rb').read()
+          changed = [n for n in files(a) & files(b) if a.getinfo(n).CRC != b.getinfo(n).CRC]
+          print('changed:', sorted(changed))
+          exe = lief.MachO.parse(list(b.read(root + info['CFBundleExecutable']))).at(0)
+          libs = [l.name for l in exe.libraries if l.name.startswith('@')]
+          print('\n'.join(libs))
+          print('encrypted:', exe.has_encryption_info and exe.encryption_info.crypt_id)
+          assert sum('CommentPrivacy.dylib' in l for l in libs) == 1, 'load command missing or duplicated'
+          print('RyukGram files:', [n for n in files(b) if re.search(r'RyukGram[^/]*\.dylib$|zxPlugins[^/]*\.dylib$', n)])
+          assert any(n.endswith('RyukGram.dylib') for n in files(b)), 'RyukGram.dylib missing'
+          PY
+
+      - uses: actions/upload-artifact@v4
         with:
           name: RyukGram-CommentPrivacy-unsigned-IPA
           path: dist/RyukGram-CommentPrivacy.ipa
+          compression-level: 0
           if-no-files-found: error
