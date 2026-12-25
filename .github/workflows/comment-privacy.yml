@@ -1,14 +1,32 @@
 name: Build and inject Comment Privacy
 
-# Linux build: reuses the CommentPrivacy.dylib already compiled by an earlier
-# run, so no macOS runner is needed. Fails if the tweak source has changed.
+# Injection runs on Linux. macOS is used only to compile the tweak, and only
+# when CommentPrivacy.m changed or the earlier compiled dylib has expired.
 on:
   workflow_dispatch:
     inputs:
       ryukgram_ipa_url:
-        description: 'Direct HTTPS URL to RyukGram IPA, with or without the older CommentPrivacy tweak'
-        required: true
+        description: 'Direct HTTPS URL to RyukGram IPA (blank = only compile the dylib)'
+        required: false
+        default: ''
         type: string
+      force_compile:
+        description: 'Compile the tweak again even if it has not changed'
+        default: false
+        type: boolean
+      macos_runner:
+        description: 'macOS machine used when compiling'
+        default: macos-26
+        type: choice
+        options: [macos-26, macos-15, macos-14, macos-15-intel]
+      previous_run_id:
+        description: 'Optional: run ID of the installed build, to compare app identity'
+        required: false
+        default: ''
+        type: string
+  push:
+    paths:
+      - 'CommentPrivacy/CommentPrivacy.m'
 
 permissions:
   contents: read
@@ -19,22 +37,73 @@ env:
   DYLIB_SOURCE_BLOB: 197ac7c38f2996aa5d144160e3cb8617c9cdc6a4
 
 jobs:
-  build:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      compile: ${{ steps.reuse.outputs.compile }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse the compiled dylib if the source is unchanged
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force_compile }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ "$FORCE" != true ] && \
+             [ "$(git hash-object CommentPrivacy/CommentPrivacy.m)" = "$DYLIB_SOURCE_BLOB" ] && \
+             gh run download "$DYLIB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name CommentPrivacy-dylib --dir dist; then
+            echo "compile=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "compile=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.reuse.outputs.compile == 'false' }}
+        with:
+          name: CommentPrivacy-dylib
+          path: dist/CommentPrivacy.dylib
+          if-no-files-found: error
+
+  compile:
+    needs: plan
+    if: ${{ needs.plan.outputs.compile == 'true' }}
+    runs-on: ${{ inputs.macos_runner || 'macos-26' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile iOS arm64 dylib
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p dist
+          xcrun --sdk iphoneos clang \
+            -target arm64-apple-ios15.0 \
+            -isysroot "$SDK" \
+            -fobjc-arc -fmodules -Os -Wall -Wextra \
+            -dynamiclib -Wl,-install_name,@rpath/CommentPrivacy.dylib \
+            -framework UIKit -framework Foundation \
+            CommentPrivacy/CommentPrivacy.m -o dist/CommentPrivacy.dylib
+          codesign --force --sign - dist/CommentPrivacy.dylib
+          file dist/CommentPrivacy.dylib
+          xcrun otool -L dist/CommentPrivacy.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CommentPrivacy-dylib
+          path: dist/CommentPrivacy.dylib
+          if-no-files-found: error
+
+  inject:
+    needs: [plan, compile]
+    if: ${{ !cancelled() && inputs.ryukgram_ipa_url != '' && needs.plan.result == 'success' && (needs.compile.result == 'success' || needs.compile.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
-      - name: Get compiled CommentPrivacy.dylib
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          [ "$(git hash-object CommentPrivacy/CommentPrivacy.m)" = "$DYLIB_SOURCE_BLOB" ] || {
-            echo '::error::CommentPrivacy.m changed; compile a new dylib on macOS first'; exit 1; }
-          mkdir -p dist
-          gh run download "$DYLIB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name CommentPrivacy-dylib --dir dist
-          file dist/CommentPrivacy.dylib
+      - uses: actions/download-artifact@v4
+        with:
+          name: CommentPrivacy-dylib
+          path: dist
 
       - name: Download RyukGram IPA
         env:
@@ -50,8 +119,9 @@ jobs:
         run: |
           set -euo pipefail
           OUT="$PWD/dist/RyukGram-CommentPrivacy.ipa"
-          unzip -Z1 dist/original.ipa > dist/before.txt
-          if grep -qE '^Payload/[^/]+\.app/Frameworks/CommentPrivacy\.dylib$' dist/before.txt; then
+          unzip -Z1 dist/original.ipa > dist/entries.txt
+          if grep -qE '^Payload/[^/]+\.app/Frameworks/CommentPrivacy\.dylib$' dist/entries.txt; then
+            echo 'CommentPrivacy already present: replacing the file, not injecting again.'
             STAGE="$(mktemp -d)"
             unzip -q dist/original.ipa -d "$STAGE"
             cp dist/CommentPrivacy.dylib "$STAGE"/Payload/*.app/Frameworks/CommentPrivacy.dylib
@@ -66,33 +136,19 @@ jobs:
           fi
           unzip -tq "$OUT"
 
+      - name: Get previous build for comparison
+        if: ${{ inputs.previous_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ inputs.previous_run_id }}
+        run: gh run download "$PREVIOUS" --repo "$GITHUB_REPOSITORY" --name RyukGram-CommentPrivacy-unsigned-IPA --dir dist/previous
+
       - name: Verify patched IPA
         run: |
           set -euo pipefail
-          pip install --quiet lief
-          python3 - <<'PY'
-          import re, plistlib, zipfile, lief
-          a = zipfile.ZipFile('dist/original.ipa'); b = zipfile.ZipFile('dist/RyukGram-CommentPrivacy.ipa')
-          names = [n for n in b.namelist() if re.fullmatch(r'Payload/[^/]+\.app/Info\.plist', n)]
-          assert len(names) == 1, names
-          root = names[0][:-len('Info.plist')]
-          info = plistlib.loads(b.read(names[0]))
-          for k in ('CFBundleShortVersionString', 'CFBundleIdentifier', 'MinimumOSVersion'):
-              print(k, info.get(k))
-          files = lambda z: {n for n in z.namelist() if not n.endswith('/')}
-          print('missing:', sorted(files(a) - files(b))); print('added:', sorted(files(b) - files(a)))
-          assert not files(a) - files(b), 'files were lost'
-          assert b.read(root + 'Frameworks/CommentPrivacy.dylib') == open('dist/CommentPrivacy.dylib', 'rb').read()
-          changed = [n for n in files(a) & files(b) if a.getinfo(n).CRC != b.getinfo(n).CRC]
-          print('changed:', sorted(changed))
-          exe = lief.MachO.parse(list(b.read(root + info['CFBundleExecutable']))).at(0)
-          libs = [l.name for l in exe.libraries if l.name.startswith('@')]
-          print('\n'.join(libs))
-          print('encrypted:', exe.has_encryption_info and exe.encryption_info.crypt_id)
-          assert sum('CommentPrivacy.dylib' in l for l in libs) == 1, 'load command missing or duplicated'
-          print('RyukGram files:', [n for n in files(b) if re.search(r'RyukGram[^/]*\.dylib$|zxPlugins[^/]*\.dylib$', n)])
-          assert any(n.endswith('RyukGram.dylib') for n in files(b)), 'RyukGram.dylib missing'
-          PY
+          shopt -s nullglob
+          python3 CommentPrivacy/verify_ipa.py dist/original.ipa dist/RyukGram-CommentPrivacy.ipa \
+            dist/CommentPrivacy.dylib dist/previous/*.ipa
 
       - uses: actions/upload-artifact@v4
         with:
