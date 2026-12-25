@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -106,6 +106,18 @@ jobs:
           fi
           unzip -tq "$OUTPUT"
           unzip -Z1 "$OUTPUT" | grep -F 'CommentPrivacy.dylib'
+          CHECK="$(mktemp -d)"
+          unzip -q "$OUTPUT" -d "$CHECK"
+          APP="$(find "$CHECK/Payload" -mindepth 1 -maxdepth 1 -type d -name '*.app' -print -quit)"
+          for k in CFBundleShortVersionString CFBundleIdentifier MinimumOSVersion; do
+            echo "$k: $(plutil -extract "$k" raw -o - "$APP/Info.plist")"
+          done
+          EXE="$(plutil -extract CFBundleExecutable raw -o - "$APP/Info.plist")"
+          otool -L "$APP/$EXE" | grep -iE '@rpath|@executable' || true
+          ls -la "$APP/Frameworks" "$APP/PlugIns" || true
+          otool -L "$APP/$EXE" | grep -F 'CommentPrivacy.dylib'
+          cmp dist/CommentPrivacy.dylib "$APP/Frameworks/CommentPrivacy.dylib"
+          rm -rf "$CHECK"
           echo 'Re-sign patched IPA in ESign/Feather before installation.'
 
       - name: Upload patched IPA
