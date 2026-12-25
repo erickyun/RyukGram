@@ -423,6 +423,19 @@
 "Silent shutter" = "Беззвучний затвор";
 "No click when you take a photo in Instagram's camera" = "Без клацання під час фото в камері Instagram";
 "Hides your recent searches and stops saving new ones" = "Приховує недавні пошуки і не зберігає нові";
+"Turn on %@ first" = "Спершу увімкніть «%@»";
+"%@ already covers this" = "Уже покривається «%@»";
+"Hide GIF and photo comments" = "Сховати коментарі з GIF і фото";
+"Removes comments that have a GIF or photo" = "Прибирає коментарі з GIF або фото";
+"Sort comments" = "Сортування коментарів";
+"Adds Instagram's sort menu to comments and remembers your pick" = "Додає меню сортування Instagram у коментарі й запам'ятовує вибір";
+"Cards and full screens like Update your iPhone or turn on notifications" = "Картки й повноекранні вікна на кшталт «Оновіть iPhone» чи увімкнення сповіщень";
+"Max upload quality" = "Максимальна якість завантаження";
+"Photos in your stories and posts upload with much less compression" = "Фото в історіях і дописах завантажуються з набагато меншим стисненням";
+"Follower count" = "Кількість підписників";
+"Choose where they're removed" = "Виберіть, де їх прибирати";
+"Suggestions under your chats and in new chat" = "Рекомендації під чатами та в новому чаті";
+"Suggested for you on profiles and follower lists" = "Рекомендації у профілях і списках підписників";
 
 //////////////////////////////////////////////////////////////////////////////
 //                               DATE FORMAT                                //
@@ -467,7 +480,6 @@
 "Max" = "Максимальна";
 "Medium" = "Середня";
 "Mute/Unmute" = "Вимкнути/увімкнути звук";
-"Notes, comments, stories" = "Нотатки, коментарі, історії";
 "now" = "зараз";
 "Open menu" = "Відкрити меню";
 "Pause/Play" = "Пауза/відтворення";
@@ -647,6 +659,13 @@
 "Reels and stories open at the same spot, in Expand and PiP" = "Reels та історії відкриваються з того самого місця в розгорнутому вигляді та PiP";
 "GIF from link" = "GIF за посиланням";
 "Paste a Giphy link or ID into any GIF search to use that GIF" = "Вставте посилання або ID Giphy у будь-який пошук GIF, щоб використати цей GIF";
+"Muted songs" = "Вимкнені пісні";
+"No muted songs" = "Немає вимкнених пісень";
+"Use Mute song in a reel, post or story menu. Everything with that song plays silent." = "Виберіть «Вимкнути пісню» в меню рілса, допису чи історії. Усе з цією піснею гратиме без звуку.";
+"Reels, posts and stories using these songs play muted." = "Рілси, дописи та історії з цими піснями грають без звуку.";
+"Watch again in feed" = "Повтор у стрічці";
+"Replays the reel in place instead of opening Reels" = "Повторює рілс на місці, не відкриваючи Reels";
+"No Instagram prompts" = "Без підказок Instagram";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                  REELS                                   //
@@ -847,6 +866,10 @@
 "Continue watching on profiles" = "Продовжити перегляд у профілях";
 "A profile opened from a reel gets a button that jumps to that reel in their grid" = "Профіль, відкритий із Reels, отримує кнопку, що переходить до цього Reels у їхній сітці";
 "Just watched" = "Щойно переглянуте";
+"Hide friend activity" = "Сховати активність друзів";
+"Removes Liked by, Followed by and Reposted by under reels" = "Прибирає «Подобається», «Стежить» і «Репостнув» під рілсами";
+"Disable hold to speed up" = "Вимкнути прискорення утриманням";
+"Holding the edge of a reel won't play it at 2x" = "Утримання краю рілса не вмикатиме 2x";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                 PROFILE                                  //
@@ -931,6 +954,23 @@
 "Profile grids show squares instead of tall tiles" = "Сітки профілю показують квадрати замість високих плиток";
 "Replace with current" = "Замінити поточним";
 "Save as preset" = "Зберегти як пресет";
+"Story likes show as hearts on your viewers." = "Вподобання історії показуються сердечками в глядачів.";
+"Hide story rings in lists" = "Приховати кільця історій у списках";
+"Followers, search, activity and comments" = "Підписники, пошук, активність і коментарі";
+"Search posts" = "Пошук у дописах";
+"Find posts by caption, tag or mention" = "Шукає дописи за підписом, позначкою чи згадкою";
+"Hide professional dashboard" = "Сховати професійну панель";
+"On your own profile" = "У вашому профілі";
+"Watch history" = "Історія переглядів";
+"Clean up activity" = "Очищення активності";
+"%lu removed" = "Видалено: %lu";
+"Still cleaning up" = "Очищення ще триває";
+"Browse likes, comments and more, and remove them in bulk" = "Переглядайте вподобання, коментарі та інше й видаляйте їх разом";
+"Items go in small batches so Instagram doesn't limit your account. Keep Instagram open until it's done." = "Видалення йде невеликими порціями, щоб Instagram не обмежив акаунт. Не закривайте Instagram до завершення.";
+"Sticker responses" = "Відповіді на наліпки";
+"Not interested" = "Не цікавить";
+"On screen" = "На екрані";
+"Everything, up to %lu" = "Усе, до %lu";
 
 //////////////////////////////////////////////////////////////////////////////
 //                            SAVING & DOWNLOADS                            //
@@ -981,13 +1021,14 @@
 "Photos with music" = "Фото з музикою";
 "Adds Send from gallery to the + menu in chats, or hold the Gallery button. Photos, videos and voice notes send directly. GIFs send as short videos." = "Додає «Надіслати з галереї» в меню + у чатах, або утримуйте кнопку «Галерея». Фото, відео й голосові нотатки надсилаються одразу. GIF надсилаються як короткі відео.";
 "Prefix" = "Префікс";
-"Letters, numbers, dots and dashes. Leave empty to restore the default." = "Літери, цифри, крапки й дефіси. Залиште порожнім, щоб повернути типове значення.";
-"Prefix text" = "Текст префікса";
-"@ and the account the media came from" = "@ і акаунт, звідки медіа";
 "feed, story, reel, dm and so on" = "стрічка, історія, reels, повідомлення тощо";
 "File names" = "Назви файлів";
 "Used for every download, gallery save, Photos save and share. Carousel and bulk saves add a number at the end." = "Застосовується до кожного завантаження, збереження в галерею та Фото й надсилання. Каруселі та масові збереження додають номер у кінці.";
-"Unix time" = "Unix-час";
+"The account the media came from" = "Акаунт, звідки медіа";
+"Custom format" = "Власний формат";
+"Goes before every file name. Leave empty for none." = "Ставиться перед кожною назвою файлу. Залиште порожнім, якщо не потрібно.";
+"Replaces the options above" = "Замінює параметри вище";
+"Date only" = "Лише дата";
 
 //////////////////////////////////////////////////////////////////////////////
 //                         DOWNLOAD QUEUE & MANAGER                         //
@@ -1121,8 +1162,6 @@
 "Username or raw user PK. Pinned viewers always stay at the top of your story viewers list." = "Ім'я користувача або сирий PK користувача. Закріплені глядачі завжди залишаються вгорі списку глядачів вашої історії.";
 
 "Advance on story like" = "Перехід після вподобання історії";
-"Needs Feature lab to unlock the glasses editor. It'll be turned on and Instagram restarts." = "Для редактора окулярів потрібна Лабораторія функцій. Її буде увімкнено, і Instagram перезапуститься.";
-"Needs Feature lab on" = "Потрібна увімкнена Лабораторія функцій";
 "Advance on story reply" = "Перехід після відповіді на історію";
 "Hide story comments" = "Приховати коментарі історій";
 "Hides the comments shown on top of stories" = "Приховує коментарі, що показуються поверх історій";
@@ -1210,6 +1249,15 @@
 "3 hours" = "3 години";
 "Disable swipe up to reply" = "Вимкнути відповідь свайпом угору";
 "Swiping up won't open the reply box or reactions" = "Свайп угору не відкриває поле відповіді чи реакції";
+"Turned on so Hide watched stories knows what you watched. No seen receipt is sent." = "Увімкнено, щоб «Приховати переглянуті історії» знало, що ви дивилися. Позначка перегляду не надсилається.";
+"Hide reply box" = "Сховати поле відповіді";
+"Removes Send message from other people's stories" = "Прибирає «Надіслати повідомлення» з чужих історій";
+"Text tool fonts turned off" = "Шрифти текстового інструмента вимкнено";
+"Instagram closed while loading them in the text tool. Turn them back on in Fonts to try again." = "Instagram закрився під час їх завантаження в текстовому інструменті. Увімкніть їх знову в розділі «Шрифти», щоб спробувати ще раз.";
+"Add any story to yours" = "Додавати будь-яку історію до своєї";
+"Shows Add to story even when the owner turned resharing off" = "Показує «Додати в історію», навіть якщо автор вимкнув репости";
+"Icon circle" = "Коло навколо значка";
+"Strike through" = "Закреслення";
 
 //////////////////////////////////////////////////////////////////////////////
 //                       MESSAGES — ACTIVITY NOTIFICATIONS                  //
@@ -1327,7 +1375,6 @@
 "Text size" = "Розмір тексту";
 "The tint stays put even when a chat background or theme repaints the other bubbles." = "Відтінок залишається, навіть коли фон чату або тема перефарбовує інші бульбашки.";
 "Tint" = "Відтінок";
-"Mix tag, fade and tint below, or turn them all off to keep messages silently." = "Поєднуйте мітку, згасання та відтінок нижче або вимкніть усе, щоб зберігати повідомлення непомітно.";
 "Where the tag sits" = "Де розміщується мітка";
 "Your own wording stays as typed, in any language. Leave it empty for the default." = "Ваше формулювання залишається як введено, будь-якою мовою. Залиште порожнім для типового.";
 
@@ -1383,7 +1430,6 @@
 "Long-press a recipient to pin or unpin. Pinned recipients render at the top." = "Довго натисніть отримувача, щоб закріпити або відкріпити. Закріплені отримувачі показуються вгорі.";
 "Recipient pinned" = "Отримувача закріплено";
 "Recipient unpinned" = "Отримувача відкріплено";
-"Couldn't resolve recipient id" = "Не вдалося визначити ID отримувача";
 "Hide video call button" = "Приховати кнопку відеодзвінка";
 "Hide voice call button" = "Приховати кнопку голосового дзвінка";
 "Hides the blend button in DMs" = "Приховує кнопку Blend у повідомленнях";
@@ -1547,6 +1593,11 @@
 "Busiest day" = "Найактивніший день";
 "%@ deleted" = "%@ видалено";
 "Insights fill in once someone unsends a message." = "Статистика з'явиться, щойно хтось скасує надсилання повідомлення.";
+"Replied to you" = "Відповідь вам";
+"Replied to %@" = "Відповідь для %@";
+"Drawing" = "Малюнок";
+"Removed drawing" = "Прибрав малюнок";
+"Removed sticker" = "Прибрав стікер";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                 MESSAGES                                 //
@@ -1573,7 +1624,6 @@
 "Off, sender isn't told" = "Вимкнено, відправнику не повідомляється";
 "Read here, sender not told yet" = "Прочитано тут, відправнику ще не повідомлено";
 
-"In the Draw tool, send an image as your doodle, from the gallery, Photos, stickers or paste, with a built-in crop and background removal editor" = "В інструменті \"Малювання\" надсилайте зображення як свій малюнок — з галереї, Фото, наліпок або з буфера обміну, з вбудованим редактором обрізання та видалення фону";
 "Draw a line or shape, then tap Send and pick where to get the image from: gallery, Photos, stickers or paste.\n\nThe image takes the place of what you drew and matches its position and size, so draw bigger for a bigger image.\n\nRestart Instagram for it to take effect." = "Намалюйте лінію або фігуру, потім торкніться \"Надіслати\" й виберіть, звідки взяти зображення: галерея, Фото, наліпки або вставлення.\n\nЗображення займе місце намальованого та збереже його положення й розмір, тож малюйте більше, щоб отримати більше зображення.\n\nПерезапустіть Instagram, щоб зміни набули чинності.";
 
 "Send image as drawing" = "Надсилати зображення як малюнок";
@@ -1713,6 +1763,69 @@
 "Tap to record" = "Торкніться, щоб записати";
 "Microphone access denied" = "Доступ до мікрофона заборонено";
 "Alien" = "Прибулець";
+"Export chat" = "Експорт чату";
+"Exporting chat…" = "Експорт чату…";
+"Export failed" = "Не вдалося експортувати";
+"%lu messages" = "Повідомлень: %lu";
+"Last %@ messages" = "Останні %@ повідомлень";
+"Story reply" = "Відповідь на історію";
+"Send an image in place of your drawing, at the size and spot you drew" = "Надсилайте зображення замість малюнка, у розмірі й місці намальованого";
+"%lu exports" = "Експортів: %lu";
+"Calls and events" = "Дзвінки й події";
+"Chat page" = "Сторінка чату";
+"Chats you saved as text, HTML, PDF and more" = "Чати, збережені як текст, HTML, PDF тощо";
+"Days" = "Дні";
+"Export a chat from the + button in any chat" = "Експортуйте чат кнопкою + у будь-якому чаті";
+"Export again" = "Експортувати знову";
+"Exported chats" = "Експортовані чати";
+"File not found" = "Файл не знайдено";
+"Last %@ days" = "Останні %@ дн.";
+"Links to photos, videos and voice. They expire after a while" = "Посилання на фото, відео й голосові. Згодом вони перестають працювати";
+"Media links" = "Посилання на медіа";
+"No exported chats" = "Немає експортованих чатів";
+"No messages match" = "Немає відповідних повідомлень";
+"Replies" = "Відповіді";
+"Search chats" = "Пошук чатів";
+"Save a chat as text, HTML, PDF and more from the + button" = "Зберігайте чат як текст, HTML, PDF тощо кнопкою +";
+"%lu media" = "%lu медіа";
+"Export chat is off" = "Експорт чату вимкнено";
+"Export chat is off · Tap to turn on" = "Експорт чату вимкнено · Торкніться, щоб увімкнути";
+"For spreadsheets and other apps" = "Для таблиць та інших застосунків";
+"Keep at least one person" = "Залиште хоча б одну людину";
+"Looks like the chat and opens in any browser" = "Виглядає як чат і відкривається в будь-якому браузері";
+"Plain text that opens anywhere" = "Простий текст, відкривається будь-де";
+"Ready to print or send" = "Готово до друку чи надсилання";
+"The newest %@ messages" = "Останні %@ повідомлень";
+"Turn it on to get Export chat in the + menu of every chat." = "Увімкніть, щоб Експорт чату з’явився в меню + кожного чату.";
+"Turn someone off to leave out their messages. Replies to them still show what they said." = "Вимкніть людину, щоб прибрати її повідомлення. Відповіді їй усе одно покажуть, що вона написала.";
+"You can leave the chat or Instagram while it runs. If you swipe Instagram away, it starts again the next time you open it." = "Можна вийти з чату чи Instagram, поки триває експорт. Якщо змахнути Instagram, експорт почнеться знову під час наступного запуску.";
+"You can leave the chat while it runs. Turn this on to keep going outside Instagram. If you swipe Instagram away, it starts again the next time you open it." = "Можна вийти з чату, поки триває експорт. Увімкніть, щоб він тривав поза Instagram. Якщо змахнути Instagram, експорт почнеться знову під час наступного запуску.";
+"Also saves each photo and video to these places, with who sent it and when" = "Також зберігає кожне фото й відео сюди, з відправником і часом";
+"Copy media to" = "Копіювати медіа в";
+"ID %@" = "ID %@";
+"Instagram asked to slow down. Resuming at %@" = "Instagram просить сповільнитися. Продовжимо о %@";
+"Keeps only messages of these kinds. A keyword keeps only messages that have it, leave it empty for all." = "Залишає лише повідомлення цих типів. Ключове слово залишить лише повідомлення з ним, залиште порожнім для всіх.";
+"Keyword" = "Ключове слово";
+"No media in these messages" = "У цих повідомленнях немає медіа";
+"Only the messages, as a file" = "Лише повідомлення, файлом";
+"Only the photos, videos, voice messages and GIFs, without the messages" = "Лише фото, відео, голосові та GIF, без повідомлень";
+"Save media to Gallery" = "Зберегти медіа в галерею";
+"Save media to Photos" = "Зберегти медіа у Фото";
+"The messages as a file, with photos, videos, voice messages and GIFs next to it. Shared as a ZIP" = "Повідомлення файлом, поруч фото, відео, голосові та GIF. Надсилається як ZIP";
+"View media" = "Переглянути медіа";
+"Everything as a ZIP" = "Усе одним ZIP";
+"Export chat in the + menu" = "Експорт чату в меню +";
+"Save as" = "Зберегти як";
+"Exporting %lu chats · %ld%%" = "Експорт чатів: %lu · %ld%%";
+"Exporting %@ · %ld%%" = "Експорт %@ · %ld%%";
+"Exporting a chat · %ld%%" = "Експорт чату · %ld%%";
+"It keeps going while you use Instagram. It shows up here when it's done." = "Триває, поки ви користуєтеся Instagram. З’явиться тут, коли завершиться.";
+"Stop export" = "Зупинити експорт";
+"Open in Instagram" = "Відкрити в Instagram";
+"Export paused. It picks up when you reopen Instagram on @%@." = "Експорт призупинено. Він продовжиться, коли ви знову відкриєте Instagram у @%@.";
+"Members" = "Учасники";
+"Needs the deleted messages log. Muted chats and Do Not Disturb still miss messages, \"Keep running in background\" covers those." = "Потрібен журнал видалених повідомлень. Чати без звуку та «Не турбувати» пропускають повідомлення, їх покриває \"Продовжувати роботу у фоні\".";
+"The whole chat. Long chats take a while." = "Увесь чат. Довгі чати займають час.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                INSTANTS                                  //
@@ -1746,7 +1859,6 @@
 "Saves every instant you view, once each" = "Зберігає кожен переглянутий Instant, по одному разу";
 "No instants currently loaded" = "Наразі немає завантажених Instants";
 "No media available to save" = "Немає медіа для збереження";
-"Queued %lu instants" = "У черзі Instants: %lu";
 "Save all to Gallery" = "Зберегти все в Галерею";
 "Save all to Photos" = "Зберегти все у Фото";
 "Save to Gallery" = "Зберегти в Галерею";
@@ -1860,6 +1972,8 @@
 "Hide what Ghost mode covers" = "Приховати те, що охоплює режим привида";
 "Then turns back on" = "Потім знову вмикається";
 "Not now" = "Не зараз";
+"Likes and history in Saved" = "Вподобання та історія у «Збереженому»";
+"Puts your likes and watch history at the top of the Saved page. Add Saved to the tab bar to keep all three one tap away." = "Показує вподобання та історію переглядів угорі сторінки «Збережене». Додайте її на панель вкладок, щоб усе було під рукою.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                             CONFIRM ACTIONS                              //
@@ -2039,7 +2153,6 @@
 "New messages in hidden chats don't count on the messages tab" = "Нові повідомлення в прихованих чатах не рахуються на вкладці повідомлень";
 "Also hide them when sharing posts and reels" = "Також приховувати їх при поширенні дописів і Reels";
 "Hide message preview" = "Приховати попередній перегляд повідомлення";
-"Hide this chat?" = "Приховати цей чат?";
 "Idle timeout" = "Тайм-аут бездіяльності";
 "Instagram" = "Instagram";
 "Keep this target locked separately" = "Тримати цей об'єкт заблокованим окремо";
@@ -2051,7 +2164,6 @@
 "Lock targets" = "Об'єкти блокування";
 "Lock the tweak" = "Заблокувати твік";
 "Lock this chat" = "Заблокувати цей чат";
-"Lock this chat?" = "Заблокувати цей чат?";
 "Lock with passcode" = "Блокування код-паролем";
 "Locked chats" = "Заблоковані чати";
 "Long-press a chat to lock it individually" = "Довго натисніть чат, щоб заблокувати його окремо";
@@ -2112,8 +2224,6 @@
 "Unlock Instagram" = "Розблокувати Instagram";
 "Unlock this chat" = "Розблокувати цей чат";
 "Use %@" = "Використати %@";
-"Username (looks up the DM thread) or raw thread ID" = "Ім'я користувача (шукає гілку повідомлень) або сирий ID гілки";
-"Username or thread ID" = "Ім'я користувача або ID гілки";
 "Wrong passcode" = "Неправильний код-пароль";
 "Wrong passcode • %ld attempts" = "Неправильний код-пароль • спроб: %ld";
 "Passcode with Face ID or Touch ID for the app, settings, gallery, logs and chats." = "Код-пароль із Face ID або Touch ID для застосунку, налаштувань, галереї, журналів і чатів.";
@@ -2221,9 +2331,7 @@
 "Notify when done" = "Сповіщати після завершення";
 "Remind me when due" = "Нагадувати, коли час";
 "Back up now" = "Створити копію зараз";
-"Backing up…" = "Створення копії…";
 "Backups" = "Резервні копії";
-"Runs when Instagram opens and a backup is due. Find them in Files under On My iPhone › Instagram › RyukGram Backups." = "Запускається, коли Instagram відкривається і настав час для копії. Шукайте їх у Файлах: На моєму iPhone › Instagram › RyukGram Backups.";
 "Keep last" = "Зберігати останні";
 "Not enough free space" = "Недостатньо вільного місця";
 "Backup saved" = "Копію збережено";
@@ -2345,6 +2453,47 @@
 "Profile: %@" = "Профіль: %@";
 "Auto-save stories" = "Автозбереження історій";
 "Watched stories" = "Переглянуті історії";
+"Readable ZIP" = "Звичайний ZIP";
+"Can't be restored" = "Не можна відновити";
+"A plain ZIP with your media and data as normal files. It can't be imported back." = "Звичайний ZIP із вашими медіа та даними як файлами. Імпортувати його назад не можна.";
+"Google Drive" = "Google Диск";
+"Connect Google Drive" = "Підключити Google Диск";
+"Disconnect" = "Відключити";
+"Disconnect Google Drive?" = "Відключити Google Диск?";
+"Backups already in your Drive stay there." = "Резервні копії на Диску залишаться.";
+"Backups go to a RyukGram Backups folder in your Drive. RyukGram can only see files it created there." = "Копії зберігаються в папку RyukGram Backups на Диску. RyukGram бачить лише створені ним файли.";
+"Last upload failed: %@" = "Останнє завантаження не вдалося: %@";
+"Google Drive is full" = "Google Диск заповнений";
+"Sign in to Google Drive again" = "Увійдіть у Google Диск знову";
+"Couldn't reach Google Drive" = "Не вдалося зв'язатися з Google Диском";
+"Google Drive isn't set up in this build" = "Google Диск не налаштовано в цій збірці";
+"Sign-in failed" = "Не вдалося увійти";
+"Google Drive access not granted" = "Доступ до Google Диска не надано";
+"Connect again and allow access to Google Drive." = "Підключіться знову й дозвольте доступ до Google Диска.";
+"Google Drive connected" = "Google Диск підключено";
+"The upload didn't finish" = "Завантаження не завершилося";
+"Uploading to Google Drive…" = "Завантаження на Google Диск…";
+"Upload to Google Drive failed" = "Не вдалося завантажити на Google Диск";
+"Uploaded to Google Drive" = "Завантажено на Google Диск";
+"%@ MB" = "%@ МБ";
+"Clean up" = "Очищення";
+"Clean up now" = "Очистити зараз";
+"Delete after" = "Видаляти через";
+"Delete backups older than this many days." = "Видаляти копії, старші за стільки днів.";
+"This backup is bigger than your storage limit" = "Копія більша за ліміт сховища";
+"Also used for exports." = "Також для експорту.";
+"Downloading backup" = "Завантаження копії";
+"Most space backups may use in each place, in MB." = "Максимум місця для копій у кожному місці, у МБ.";
+"On this iPhone" = "На цьому iPhone";
+"Runs after every backup in each place, oldest first. The newest backup always stays." = "Працює після кожної копії в кожному місці, починаючи зі старих. Найновіша лишається завжди.";
+"Runs when Instagram opens and a backup is due. Backups on this iPhone are in Files under On My iPhone › Instagram › RyukGram Backups." = "Запускається при відкритті Instagram, коли настав час. Копії на цьому iPhone у Файли › На iPhone › Instagram › RyukGram Backups.";
+"Tap to cancel" = "Торкніться, щоб скасувати";
+"This iPhone" = "Цей iPhone";
+"To upload on a schedule, pick Google Drive under Automatic backups › Save to." = "Щоб завантажувати за розкладом, виберіть Google Диск в «Автоматичні копії › Зберігати в».";
+"Version in file name" = "Версія в назві файлу";
+"Preparing %d%%" = "Підготовка %d%%";
+"Uploading %d%%" = "Вивантаження %d%%";
+"Cancel backup?" = "Скасувати резервне копіювання?";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                 ADVANCED                                 //
@@ -2414,10 +2563,6 @@
 "Fake-signed, entitlements kept as-is" = "Підроблений підпис, entitlements залишено як є";
 "Fine, checks read the signature directly" = "Гаразд, перевірки читають підпис напряму";
 "Bundle ID" = "Bundle ID";
-"%@. Instagram only pushes to %@" = "%@. Instagram надсилає push лише на %@";
-"Push entitlement" = "Push-entitlement";
-"Instagram only sends production pushes" = "Instagram надсилає лише production-push";
-"Certificate has no push capability" = "Сертифікат не має можливості push";
 "Not asked" = "Не запитано";
 "Permission" = "Дозвіл";
 "iOS Settings > Notifications > Instagram" = "Налаштування iOS > Сповіщення > Instagram";
@@ -2425,7 +2570,6 @@
 "When unlocked" = "Коли розблоковано";
 "iOS hides message text" = "iOS приховує текст повідомлень";
 "Registered with Apple" = "Зареєстровано в Apple";
-"No push token issued" = "Push-токен не видано";
 "Sender photos" = "Фото відправників";
 "Communication entitlement missing" = "Відсутній communication-entitlement";
 "Notification extension" = "Розширення сповіщень";
@@ -2444,16 +2588,10 @@
 "Signing" = "Підпис";
 "Extension" = "Розширення";
 "No notifications" = "Немає сповіщень";
-"Instagram can't deliver pushes to this install." = "Instagram не може доставляти push у це встановлення.";
 "Reinstall with the original bundle ID." = "Перевстановіть з оригінальним bundle ID.";
 "Allow notifications for Instagram in iOS Settings." = "Дозвольте сповіщення для Instagram у налаштуваннях iOS.";
-"Sign with a paid distribution certificate that has push enabled." = "Підпишіть платним сертифікатом distribution з увімкненим push.";
 "Partial notifications" = "Часткові сповіщення";
-"Messages show their text. Likes, comments and other alerts may be generic." = "Повідомлення показують свій текст. Вподобання, коментарі та інші сповіщення можуть бути загальними.";
-"For full previews, install the regular build signed with app groups." = "Для повних попередніх переглядів встановіть звичайну збірку, підписану з app groups.";
-"Messages may arrive as a generic \"new notification\"." = "Повідомлення можуть надходити як загальне \"нове сповіщення\".";
 "Use an official RyukGram IPA, it ships the sideload fix." = "Використайте офіційний IPA RyukGram — він містить виправлення для сайдлодингу.";
-"Re-sign with app groups enabled, or install the no-plugins build for readable messages." = "Перепідпишіть з увімкненими app groups або встановіть збірку без плагінів для читання тексту повідомлень.";
 "Full notifications" = "Повні сповіщення";
 "Rich previews for messages and activity." = "Розширені попередні перегляди для повідомлень та активності.";
 "One banner per message while Instagram is open" = "Один банер на повідомлення, поки Instagram відкритий";
@@ -2544,7 +2682,6 @@
 "Badges and sync wait until you open the app. Turn on Background App Refresh and turn off Low Power Mode." = "Значки й синхронізація чекають, доки ви відкриєте застосунок. Увімкніть фонове оновлення та вимкніть режим енергозбереження.";
 "Can't save (%d)" = "Не вдається зберегти (%d)";
 "Expired" = "Термін минув";
-"Free Apple ID: no push or app groups, and it expires after 7 days." = "Безкоштовний Apple ID: без push і App Groups, термін дії минає через 7 днів.";
 "Keychain" = "Зв'язка ключів";
 "Logins won't stick. Re-sign with a keychain access group." = "Вхід не зберігатиметься. Перепідпишіть із групою доступу до зв'язки ключів.";
 "Missing" = "Відсутня";
@@ -2555,23 +2692,50 @@
 "Works" = "Працює";
 "Installation check" = "Перевірка встановлення";
 "Instagram version, other tweaks and notifications" = "Версія Instagram, інші твіки та сповіщення";
-"1 thing to check" = "1 пункт для перевірки";
-"%lu things to check" = "Пунктів для перевірки: %lu";
-"See below" = "Див. нижче";
 "All good" = "Усе гаразд";
-"Your install looks right" = "Встановлення виглядає правильним";
 "Instagram version" = "Версія Instagram";
-"Matches this build" = "Відповідає цій збірці";
-"This build is made for %@" = "Ця збірка створена для %@";
-"Install type" = "Тип встановлення";
 "Other tweaks" = "Інші твіки";
 "None found" = "Не знайдено";
-"Get the matching build from the RyukSign store or ask on Telegram." = "Завантажте відповідну збірку в магазині RyukSign або запитайте в Telegram.";
-"Tweaks" = "Твіки";
-"Other tweaks can clash with RyukGram. Remove them if something breaks." = "Інші твіки можуть конфліктувати з RyukGram. Видаліть їх, якщо щось зламалося.";
 "Clear NEW tags" = "Прибрати мітки NEW";
 "Restart notice on every page" = "Сповіщення про перезапуск на кожній сторінці";
 "Keep pending restart changes pinned at the top of every settings page, not just the main one" = "Закріплювати зміни, що чекають перезапуску, вгорі кожної сторінки налаштувань, а не лише головної";
+"Get the matching build from the RyukSign store or the official Telegram channel." = "Завантажте відповідну збірку в магазині RyukSign або в офіційному Telegram-каналі.";
+"%@ can clash with RyukGram." = "%@ може конфліктувати з RyukGram.";
+"Certificate expires soon" = "Сертифікат скоро спливе";
+"If something breaks, remove them first." = "Якщо щось зламається, спершу видаліть їх.";
+"Instagram only sends notifications to its original bundle ID." = "Instagram надсилає сповіщення лише на оригінальний bundle ID.";
+"Instagram stops opening on %@." = "Instagram перестане відкриватися %@.";
+"Logins won't stick" = "Вхід не збережеться";
+"Sideload fix missing" = "Немає виправлення для сайдлоаду";
+"Sign it again. If it keeps happening, try another signing app or certificate." = "Підпишіть ще раз. Якщо не допоможе, спробуйте інший застосунок для підпису або сертифікат.";
+"Sign it with a new certificate before then." = "Підпишіть новим сертифікатом до цього.";
+"This build is made for %1$@ and you have %2$@. Some features may not work." = "Ця збірка для %1$@, а у вас %2$@. Деякі функції можуть не працювати.";
+"This install can't save to the keychain, so you may get logged out." = "Ця інсталяція не може зберігати у в'язку ключів, тож вас може розлогінити.";
+"Needs attention" = "Потребує уваги";
+"Some features may not work." = "Деякі функції можуть не працювати.";
+"A free Apple ID can't receive notifications, and Instagram stops opening after 7 days." = "Безкоштовний Apple ID не отримує сповіщень, а Instagram перестає відкриватися через 7 днів.";
+"This is a development certificate. It can't receive Instagram's notifications." = "Це сертифікат розробника. Він не може отримувати сповіщення Instagram.";
+"This certificate doesn't support notifications." = "Цей сертифікат не підтримує сповіщення.";
+"This is the no-plugins build. Some notifications may be generic or not arrive." = "Це збірка без плагінів. Деякі сповіщення можуть бути загальними або не приходити.";
+"App groups don't work here, so messages may arrive as a generic \"new notification\"." = "App Groups тут не працюють, тож повідомлення можуть приходити як загальне \"нове сповіщення\".";
+"The sideload fix is missing, so messages may arrive as a generic \"new notification\"." = "Немає виправлення для сайдлоаду, тож повідомлення можуть приходити як загальне \"нове сповіщення\".";
+"You need a paid distribution certificate that supports notifications. Reinstalling with the same one won't help." = "Потрібен платний сертифікат розповсюдження з підтримкою сповіщень. Перевстановлення з тим самим не допоможе.";
+"Keep the original bundle ID too." = "Bundle ID теж залиште оригінальним.";
+"Your certificate supports the regular build. Install that one for full notifications." = "Ваш сертифікат підтримує звичайну збірку. Встановіть її для повних сповіщень.";
+"Your certificate has no app groups, so this is already the best build for it." = "У вашому сертифікаті немає App Groups, тож це вже найкраща збірка для нього.";
+"Sign it again with app groups turned on." = "Підпишіть ще раз з увімкненими App Groups.";
+"Your certificate has no app groups. The no-plugins build works better with it." = "У вашому сертифікаті немає App Groups. Збірка без плагінів підійде краще.";
+"This install can't receive notifications" = "Це встановлення не отримує сповіщень";
+"Not available in the no-plugins build" = "Недоступно у збірці без плагінів";
+"Needs working app groups" = "Потрібні робочі App Groups";
+"Certificate support" = "Підтримка сертифікатом";
+"Free Apple ID" = "Безкоштовний Apple ID";
+"Official builds" = "Офіційні збірки";
+"Made for" = "Створено для";
+"You have" = "У вас";
+"RyukGram is loaded twice" = "RyukGram завантажено двічі";
+"One copy is inside the app and another is injected by your jailbreak. The second one stays off." = "Одна копія всередині застосунку, іншу впроваджує джейлбрейк. Друга лишається вимкненою.";
+"Remove one of them." = "Видаліть одну з них.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                         ADVANCED EXPERIMENTAL                            //
@@ -2605,7 +2769,6 @@
 "Added since last version" = "Додані з минулої версії";
 "Turn on & restart" = "Увімкнути й перезапустити";
 "Turn it on to browse and change flags. Instagram restarts to load them." = "Увімкніть, щоб переглядати й змінювати прапорці. Instagram перезапуститься, щоб завантажити їх.";
-"Needs Apply my changes on. Turning one off removes only its own values." = "Потрібно увімкнути \"Застосовувати мої зміни\". Вимкнення одного прибирає лише його власні значення.";
 "Most of these only change how Instagram looks and behaves on this device. A few can break a screen until you switch them back, and Changed shows everything you changed." = "Більшість із них змінює лише вигляд і поведінку Instagram на цьому пристрої. Деякі можуть зламати екран, доки ви не повернете їх назад, а \"Змінені\" показує все, що ви змінили.";
 "New flags" = "Нові прапорці";
 "None yet" = "Поки немає";
@@ -2626,7 +2789,6 @@
 "%lu on" = "Увімкнено: %lu";
 "%lu flags read so far" = "Прочитано прапорців: %lu";
 "Classic navigation" = "Класична навігація";
-"Old tab bar and inbox layout" = "Стара панель вкладок і розташування вхідних";
 "Reels hold menu" = "Меню утримання Reels";
 "Speed, full screen and captions when you hold a reel" = "Швидкість, повний екран і підписи при утриманні Reels";
 "Instant hold to pause" = "Миттєва пауза при утриманні";
@@ -2756,6 +2918,22 @@
 "Hold the heart on a story to send a super like" = "Утримуйте серце в історії, щоб надіслати суперлайк";
 "Friends row" = "Ряд друзів";
 "Notes, stories and Instants from friends in one row above your chats" = "Нотатки, історії та Instants друзів в одному ряду над чатами";
+"Reels save button" = "Кнопка збереження в Reels";
+"Save a reel straight from the side buttons" = "Зберігайте Reels прямо з бічних кнопок";
+"Following and For you tabs" = "Вкладки «Стежите» та «Для вас»";
+"Switch home feeds from tabs at the top" = "Перемикайте стрічки головної вкладками вгорі";
+"Explore shortcuts" = "Ярлики в «Цікавому»";
+"History, Saved and more chips at the top of Explore" = "Історія, Збережене та інші кнопки вгорі «Цікавого»";
+"Full screen notes" = "Нотатки на весь екран";
+"Browse every note full screen from the notes row" = "Гортайте всі нотатки на весь екран із ряду нотаток";
+"Profile tools" = "Інструменти профілю";
+"Your tools button and bigger highlights on profiles" = "Кнопка «Ваші інструменти» та більші актуальні в профілях";
+"Centered chat header" = "Шапка чату по центру";
+"Photo and name centered at the top of chats" = "Фото та ім'я по центру вгорі чатів";
+"Notes effects" = "Ефекти нотаток";
+"Effect stickers in the note bubble editor" = "Стікери ефектів у редакторі бульбашки нотатки";
+"Old tab bar, inbox and profile header" = "Старі панель вкладок, вхідні та шапка профілю";
+"Turning one off removes only its own values." = "Вимкнення одного прибирає лише його власні значення.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                  DEBUG                                   //
@@ -2811,8 +2989,6 @@
 "%@ settings" = "Налаштування %@";
 "%lu items" = "Елементів: %lu";
 "Cancelled" = "Скасовано";
-"Carousel" = "Карусель";
-"Carousel · %lu items" = "Карусель · елементів: %lu";
 "Copied %lu URLs" = "Скопійовано URL: %lu";
 "Copied caption" = "Підпис скопійовано";
 "Copied download URL" = "URL завантаження скопійовано";
@@ -2910,6 +3086,11 @@
 "Open in %@" = "Відкрити в %@";
 "%@ isn't installed" = "%@ не встановлено";
 "Voice message" = "Голосове повідомлення";
+"Mute song" = "Вимкнути пісню";
+"Unmute song" = "Увімкнути пісню";
+"Song muted" = "Пісню вимкнено";
+"Song unmuted" = "Пісню увімкнено";
+"Carousel · %lu items" = "Карусель · елементів: %lu";
 
 //////////////////////////////////////////////////////////////////////////////
 //                      STORIES & MESSAGES (FEATURES)                       //
@@ -3027,6 +3208,8 @@
 "Hide activity, typing, seen and story views for a while" = "На деякий час приховує активність, набір тексту, перегляд і перегляди історій";
 "Typing shown in this chat" = "Набір тексту видно в цьому чаті";
 "Typing hidden in this chat" = "Набір тексту приховано в цьому чаті";
+"Not sent" = "Не надіслано";
+"Drop it next to a message that wasn't unsent" = "Поклади поруч із повідомленням, яке не скасували";
 
 //////////////////////////////////////////////////////////////////////////////
 //                               CHAT THEMES                                //
@@ -3041,7 +3224,6 @@
 "Couldn't import video" = "Не вдалося імпортувати відео";
 "Crop & resize" = "Обрізати й змінити розмір";
 "Crop & trim" = "Обрізати й підрізати";
-"Enter a username, chat name, or thread ID." = "Введіть ім'я користувача, назву чату або ID гілки.";
 "Group" = "Група";
 "Their messages" = "Їхні повідомлення";
 "Your messages" = "Ваші повідомлення";
@@ -3051,7 +3233,6 @@
 "Vertical" = "Вертикальний";
 "Horizontal" = "Горизонтальний";
 "Diagonal" = "Діагональний";
-"Text color" = "Колір тексту";
 "Library" = "Бібліотека";
 "Opacity" = "Прозорість";
 "Recently set" = "Недавно встановлені";
@@ -3067,7 +3248,6 @@
 "Theme collection" = "Колекція тем";
 "That file isn't a chat theme." = "Цей файл не є темою чату.";
 "Text and icons" = "Текст і значки";
-"Single chats" = "Окремі чати";
 "Pick a chat to give it a look of its own. Every other chat keeps the all-chats theme." = "Виберіть чат, щоб надати йому власний вигляд. Усі інші чати зберігають тему для всіх чатів.";
 "No chats with their own theme" = "Немає чатів із власною темою";
 "%lu chats" = "Чатів: %lu";
@@ -3175,6 +3355,7 @@
 "%@ light" = "%@ світла";
 "%@ dark" = "%@ темна";
 "Pop" = "Спливання";
+"Paper" = "Папір";
 
 //////////////////////////////////////////////////////////////////////////////
 //                             GENERAL FEATURES                             //
@@ -3306,17 +3487,18 @@
 "Day & night" = "День і ніч";
 "Day theme" = "Денна тема";
 "Night theme" = "Нічна тема";
-"A theme you pick yourself stays until the next switch. Fonts change after a restart." = "Тема, яку ви вибрали самі, залишається до наступного перемикання. Шрифти змінюються після перезапуску.";
 "Day starts" = "Початок дня";
 "Night starts" = "Початок ночі";
 "Light & dark" = "Світла й темна";
 "Wins over the background on that tab." = "Має перевагу над фоном на цій вкладці.";
 "Night" = "Ніч";
-"Pure black shows in dark mode. Pick + for your own color or gradient." = "У темному режимі показується чисто чорний. Виберіть +, щоб задати власний колір чи градієнт.";
 "Per screen" = "Для кожного екрана";
-"Colors here win over the background on that screen." = "Кольори тут мають перевагу над фоном на цьому екрані.";
 "Home" = "Головна";
 "Your theme as it is set right now. Swipe to see each screen." = "Ваша тема в поточному налаштуванні. Гортайте, щоб побачити кожен екран.";
+"Story rings" = "Кільця історій";
+"Unseen" = "Непереглянуті";
+"Hide comment box" = "Сховати поле коментаря";
+"Removes the typing bar under comments" = "Прибирає рядок введення під коментарями";
 
 //////////////////////////////////////////////////////////////////////////////
 //                            PROFILE ANALYZER                              //
@@ -3520,7 +3702,6 @@
 "No results" = "Немає результатів";
 "No scan yet" = "Ще немає сканування";
 "Not following you back" = "Не підписаний на вас у відповідь";
-"Not verified only" = "Лише неверифіковані";
 "Nothing is uploaded — everything stays on this device and can be wiped from the trash icon." = "Нічого не вивантажується — усе залишається на цьому пристрої й може бути стерте значком кошика.";
 "Nothing was applied." = "Нічого не застосовано.";
 "OK" = "Гаразд";
@@ -3529,7 +3710,6 @@
 "Posts" = "Дописи";
 "Previous scan" = "Попереднє сканування";
 "Private account" = "Приватний акаунт";
-"Private only" = "Лише приватні";
 "Profile Analyzer" = "Аналізатор профілю";
 "Profile Analyzer data" = "Дані Аналізатора профілю";
 "Profile updates" = "Оновлення профілю";
@@ -3584,7 +3764,6 @@
 "Username Z → A" = "Ім'я користувача Z → A";
 "Username, name or picture changes" = "Зміни імені користувача, імені або фото";
 "Using %@ across %lu snapshots." = "Використовується %@ у %lu знімках.";
-"Verified only" = "Лише верифіковані";
 "Visited" = "Відвідані";
 "Visited profiles" = "Відвідані профілі";
 "We refuse to run when the follower count exceeds %ld to avoid Instagram rate limits." = "Ми відмовляємося запускати, коли кількість підписників перевищує %ld, щоб уникнути лімітів запитів Instagram.";
@@ -3663,6 +3842,9 @@
 "Added to this list" = "Потрапив до цього списку";
 "Added %@" = "Додано %@";
 "Since %@" = "З %@";
+"Instagram's count changed, your followers list didn't" = "Лічильник Instagram змінився, а список підписників ні";
+"Not verified" = "Не підтверджено";
+"Group by" = "Групувати";
 
 //////////////////////////////////////////////////////////////////////////////
 //                         SETTINGS VIEWS & DIALOGS                         //
@@ -3671,7 +3853,6 @@
 
 "Add chat" = "Додати чат";
 "Add custom domain" = "Додати власний домен";
-"Add to list?" = "Додати до списку?";
 "Add user" = "Додати користувача";
 "Apply" = "Застосувати";
 "Apply to" = "Застосувати до";
@@ -3722,7 +3903,6 @@
 "Time" = "Час";
 "Use this location" = "Використати це місцезнаходження";
 "User '%@' not found" = "Користувача '%@' не знайдено";
-"Username (A–Z)" = "Ім'я користувача (A–Z)";
 "Within %ld days" = "У межах %ld днів";
 "Within 1 day" = "У межах 1 дня";
 "Privacy & control" = "Приватність і контроль";
@@ -3801,6 +3981,16 @@
 "%lu members" = "Учасників: %lu";
 "Each new story is kept once" = "Кожна нова історія зберігається один раз";
 "Auto-save their stories" = "Автозбереження історій";
+"Searched %@ posts" = "Перевірено дописів: %@";
+"Searched all %@ posts" = "Перевірено всі дописи: %@";
+"Couldn't load posts" = "Не вдалося завантажити дописи";
+"No posts" = "Немає дописів";
+"Caption" = "Підпис";
+"Collaborators" = "Співавтори";
+"Searched %@ of %@ posts" = "Перевірено %1$@ з %2$@ дописів";
+"1 match" = "1 збіг";
+"%@ matches" = "Збігів: %@";
+"Use # for hashtags and @ for people" = "# — хештеги, @ — люди";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                   MISC                                   //
@@ -3904,6 +4094,7 @@
 "Hides posts from before %@" = "Приховує дописи до %@";
 "Hides posts from before this day." = "Приховує дописи до цього дня.";
 "Colors you apply are saved here" = "Застосовані кольори зберігаються тут";
+"a lot: any text, shown as is" = "багато: будь-який текст, як є";
 
 //////////////////////////////////////////////////////////////////////////////
 //                               ABOUT / CREDITS                            //
@@ -3995,10 +4186,8 @@
 "Reporting a bug?" = "Повідомляєте про помилку?";
 "Add your report to the post so we have your versions and settings." = "Додайте звіт до допису, щоб ми бачили ваші версії та налаштування.";
 "Just open Telegram" = "Просто відкрити Telegram";
-"Some features may not work. Get the build for your Instagram from the RyukSign store or ask on Telegram." = "Деякі функції можуть не працювати. Завантажте збірку для вашого Instagram у магазині RyukSign або запитайте в Telegram.";
-"Made for" = "Створено для";
-"You have" = "У вас";
 "Ukrainian translation" = "Український переклад";
+"Thai translation" = "Тайський переклад";
 
 //////////////////////////////////////////////////////////////////////////////
 //                             HD DOWNLOADS                                 //
@@ -4251,6 +4440,7 @@
 "Same as %@" = "Як у розділі %@";
 "Every RyukGram button here follows this." = "Усі кнопки RyukGram тут дотримуються цього.";
 "Set the action button apart from the rest." = "Зробити кнопку дій відмінною від інших.";
+"Turn on Search posts in Profile" = "Увімкніть «Пошук у дописах» у розділі «Профіль»";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                 GALLERY                                  //
@@ -4614,6 +4804,13 @@
 "Modern" = "Сучасний";
 "Typewriter" = "Друкарська машинка";
 "Script" = "Рукописний";
+"Share as ZIP" = "Поділитися як ZIP";
+"20 or more files" = "20 файлів і більше";
+"Confirm sharing and saving" = "Підтверджувати надсилання і збереження";
+"Share %lu file(s)?" = "Поділитися файлами (%lu)?";
+"Share %lu file(s) as ZIP?" = "Поділитися файлами (%lu) як ZIP?";
+"Make GIF" = "Зробити GIF";
+"Small" = "Малий";
 
 //////////////////////////////////////////////////////////////////////////////
 //                              HOME SHORTCUT                               //
@@ -4640,6 +4837,7 @@
 "Icon" = "Іконка";
 "Changelog" = "Список змін";
 "Tap opens %@" = "Дотик відкриває %@";
+"Your activity" = "Ваша активність";
 
 //////////////////////////////////////////////////////////////////////////////
 //                              INTERFACE PAGE                              //
@@ -4687,6 +4885,10 @@
 "A button at the top of Settings and activity" = "Кнопка вгорі «Налаштувань і дій»";
 "In the shake menu" = "У меню струшування";
 "A button in the menu that opens when you shake your phone" = "Кнопка в меню, яке відкривається, коли струшуєте телефон";
+"A color sets light or dark for the whole app. Pick + for your own color or gradient." = "Колір задає світлу чи темну тему всього застосунку. Натисніть +, щоб вибрати свій колір або градієнт.";
+"Day look" = "Денний вигляд";
+"Night look" = "Нічний вигляд";
+"What you pick on the Theme page saves to the current day or night slot. Fonts change after a restart." = "Вибране на сторінці теми зберігається в поточний денний або нічний слот. Шрифти змінюються після перезапуску.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                              NOTIFICATIONS                               //
@@ -4717,7 +4919,6 @@
 "Bubble downloads" = "Завантаження бульбашкою";
 "Pill downloads" = "Завантаження пігулкою";
 "Pill" = "Пігулка";
-"Cancel download" = "Скасувати завантаження";
 "Routing" = "Маршрутизація";
 "Style" = "Стиль";
 "Position" = "Позиція";
@@ -4933,9 +5134,6 @@
 "Hide in-app banners" = "Приховати банери в застосунку";
 "Show name and text" = "Показувати ім'я та текст";
 "Hide name and text" = "Приховати ім'я та текст";
-"Applies to push notifications and in-app banners." = "Діє для push-сповіщень і банерів у застосунку.";
-"Push notifications need the notification extension, see Notification check." = "Push-сповіщення потребують розширення сповіщень, див. \"Перевірка сповіщень\".";
-"Group chats are set from their + menu." = "Групові чати налаштовуються з їхнього меню +.";
 "No chat found" = "Чат не знайдено";
 "Deliver quietly" = "Доставляти тихо";
 "No banner or sound, still in Notification Center" = "Без банера й звуку, але в Центрі сповіщень";
@@ -4985,6 +5183,27 @@
 "Instagram toasts" = "Тости Instagram";
 "Classic" = "Класичний";
 "Shows the sender's profile picture on DM notifications, even where Instagram leaves it out." = "Показує фото профілю відправника в сповіщеннях про повідомлення, навіть коли Instagram його не додає.";
+"To @%@" = "Для @%@";
+"Cancel all" = "Скасувати все";
+"Chat export" = "Експорт чату";
+"Fewer alerts when someone sends many messages in a row" = "Менше сповіщень, коли хтось надсилає багато повідомлень поспіль";
+"Messages past the limit still reach Notification Center, without sound or banner." = "Повідомлення понад ліміт усе одно потрапляють у Центр сповіщень, але без звуку й банера.";
+"Give one chat its own limit, or turn it off there, from Per-chat settings." = "Власний ліміт для чату або його вимкнення задаються в розділі «Налаштування для чатів».";
+"Alerts allowed" = "Дозволено сповіщень";
+"Alerts allowed in each time window." = "Скільки сповіщень дозволено за інтервал.";
+"Time window" = "Інтервал";
+"Time window in seconds." = "Інтервал у секундах.";
+"Messages in a burst" = "Повідомлення поспіль";
+"Keep separate" = "Окремо";
+"Merge into one" = "Об'єднувати в одне";
+"One notification that grows with each message" = "Одне сповіщення, що доповнюється кожним повідомленням";
+"Extra messages arrive without sound or banner" = "Зайві повідомлення приходять без звуку й банера";
+"%1$@ per %2$@" = "%1$@ за %2$@";
+"Chat name, username or link" = "Назва чату, ім'я користувача або посилання";
+"Applies to notifications and in-app banners." = "Діє на сповіщення та банери в застосунку.";
+"Spam prevention" = "Запобігання спаму";
+"Voice and view-once messages take longer to send, so they always count within a minute." = "Голосові й одноразові повідомлення надсилаються довше, тож завжди рахуються в межах хвилини.";
+"Only downloads use the bubble. Other tasks always show as a toast." = "Бульбашку використовують лише завантаження. Інші завдання завжди показуються як сповіщення.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                              READ RECEIPTS                               //
@@ -5070,21 +5289,31 @@
 "Full reset to a brand-new device" = "Повне скидання до зовсім нового пристрою";
 "Device ID" = "ID пристрою";
 "Hide button until relaunch" = "Приховати кнопку до перезапуску";
-"Device identity" = "Ідентичність пристрою";
-"Masked" = "Замасковано";
-"Real" = "Справжній";
 "Show button on login screen" = "Показувати кнопку на екрані входу";
 "Floating Device ID button while signed out" = "Плаваюча кнопка ID пристрою, коли ви не ввійшли";
 "Masks the identifiers Instagram uses to fingerprint this device: device ID, family device ID, vendor ID and machine ID. Changes apply after a relaunch. The same controls appear on the login screen." = "Маскує ідентифікатори, які Instagram використовує для відбитка цього пристрою: device ID, family device ID, vendor ID і machine ID. Зміни застосовуються після перезапуску. Ті самі елементи керування з'являються на екрані входу.";
 "Forgets every saved login, cookie and the stored device identity, then relaunches so Instagram starts as a brand-new device. You'll sign in again afterwards." = "Забуває всі збережені входи, cookie та збережену ідентичність пристрою, потім перезапускається, щоб Instagram стартував як зовсім новий пристрій. Після цього ви ввійдете знову.";
 "Rolls a fresh device ID, family device ID, vendor ID and clears the machine ID so Instagram re-registers as a new device. Or also wipe saved logins for a full reset." = "Генерує нові device ID, family device ID, vendor ID і очищає machine ID, щоб Instagram зареєструвався як новий пристрій. Або також зітріть збережені входи для повного скидання.";
 "Apple attestation" = "Атестація Apple";
-"Blocks Instagram's Apple device attestation (DeviceCheck and App Attest). These are bound to the hardware and can't be changed, so they keep linking the device across resets. Blocking makes Instagram see a device that doesn't support them. Only works while masking is on." = "Блокує атестацію пристрою Apple в Instagram (DeviceCheck і App Attest). Вони прив'язані до апаратного забезпечення й не можуть бути змінені, тож продовжують пов'язувати пристрій між скиданнями. Блокування змушує Instagram бачити пристрій, який їх не підтримує. Працює лише коли маскування увімкнено.";
 "Block Apple device attestation" = "Блокувати атестацію пристрою Apple";
 "Stop the hardware attestation that links the device" = "Зупинити апаратну атестацію, що пов'язує пристрій";
 "Block Apple attestation: %@" = "Блокувати атестацію Apple: %@";
 "Attestation blocked" = "Атестацію заблоковано";
 "Attestation allowed" = "Атестацію дозволено";
+"New masked device" = "Новий замаскований пристрій";
+"Device model" = "Модель пристрою";
+"Clearing also removes Instagram's trust token, secure device ID, reinstall markers and their iCloud copies, so a new device isn't linked back to the old one." = "Очищення також видаляє токен довіри Instagram, захищений ID пристрою, позначки перевстановлення та їхні копії в iCloud, щоб новий пристрій не прив'язувався до старого.";
+"Enter a real iPhone's values so they stay consistent." = "Введіть значення справжнього iPhone, щоб вони були узгоджені.";
+"Model identifier" = "Ідентифікатор моделі";
+"iOS version" = "Версія iOS";
+"Scale" = "Масштаб";
+"Masking on" = "Маскування увімкнено";
+"Masking off" = "Маскування вимкнено";
+"Reporting your real device identity" = "Повідомляється справжня ідентичність пристрою";
+"Identifiers masked" = "Ідентифікатори замасковані";
+"Hardware" = "Обладнання";
+"Both apply while masking is on. Apple attestation is tied to the hardware and survives resets, so blocking it makes Instagram see a device without it." = "Обидва діють, поки ввімкнено маскування. Атестація Apple прив'язана до обладнання й переживає скидання, тож її блокування показує Instagram пристрій без неї.";
+"A smaller device reports a lower resolution, which can lower media quality. Instagram refuses logins from old iOS versions." = "Менший пристрій повідомляє нижчу роздільність, що може знизити якість медіа. Instagram відхиляє вхід зі старих версій iOS.";
 
 //////////////////////////////////////////////////////////////////////////////
 //                         FOLLOW REQUESTS TRACKER                          //
@@ -5186,7 +5415,6 @@
 "Tries to remove some Instagram Plus promos, badges and prompts" = "Намагається прибрати деякі промо, значки та підказки Instagram Plus";
 "Every Instagram Plus feature turns off and Instagram restarts." = "Усі функції Instagram Plus вимикаються, і Instagram перезапускається.";
 "Story peek" = "Попередній перегляд історій";
-"Hold a story in the tray or an inbox avatar to preview it without opening it." = "Утримуйте історію в панелі або аватар у вхідних, щоб переглянути її без відкриття.";
 "Story fonts" = "Шрифти історій";
 "Adds the subscriber fonts when you add text to a story." = "Додає шрифти для підписників, коли ви додаєте текст в історію.";
 "Silent post to highlights" = "Тихе додавання в актуальне";
@@ -5196,6 +5424,9 @@
 "Chat fonts" = "Шрифти чатів";
 "Adds the subscriber fonts in direct messages." = "Додає шрифти для підписників в особистих повідомленнях.";
 "App icons" = "Іконки застосунку";
+"Hold any story ring to preview it without opening it." = "Утримуйте будь-яке кільце історії, щоб переглянути її, не відкриваючи.";
+"Scroll in preview" = "Прокрутка в попередньому перегляді";
+"Also loads older messages" = "Також завантажує старіші повідомлення";
 
 //////////////////////////////////////////////////////////////////////////////
 //                                  CALLS                                   //
@@ -5397,7 +5628,6 @@
 "Delete all staged captures that haven't been unsent? Anything already saved to the log is kept." = "Видалити всі підготовлені захоплення, надсилання яких ще не скасовано? Усе, що вже збережено в журнал, залишається.";
 "Capture while closed" = "Захоплення, коли застосунок закритий";
 "Save media that arrives while Instagram is closed" = "Зберігати медіа, що надходять, коли Instagram закритий";
-"⚠️ Only works on the full Instagram build with plugins, signed with a paid, ad-hoc certificate under the default Instagram bundle id. The no-plugins build has no notification extension. Requires the deleted messages log to stay on.\n\nCatches view-once media (and normal media if enabled) that arrives while Instagram is fully closed, using the notification extension. Affects only this log and its media, nothing else in the app. It rides push notifications, so muted chats, Do Not Disturb or disabled notifications miss messages; \"Keep running in background\" is the fallback." = "⚠️ Працює лише на повній збірці Instagram з плагінами, підписаній платним ad-hoc сертифікатом під типовим bundle id Instagram. Збірка без плагінів не має розширення сповіщень. Потребує, щоб журнал видалених повідомлень залишався увімкненим.\n\nЛовить одноразові медіа (і звичайні, якщо увімкнено), що надходять, коли Instagram повністю закритий, використовуючи розширення сповіщень. Впливає лише на цей журнал і його медіа, ні на що інше в застосунку. Покладається на push-сповіщення, тож приглушені чати, режим «Не турбувати» або вимкнені сповіщення пропускають повідомлення; резервний варіант — \"Продовжувати роботу у фоні\".";
 "Uses the notification extension to save media that arrives with the app closed" = "Використовує розширення сповіщень для збереження медіа, що надходять, коли застосунок закритий";
 "Also capture normal media" = "Також захоплювати звичайні медіа";
 "Not just view-once. Uses a lot more storage" = "Не лише одноразові. Використовує значно більше сховища";
